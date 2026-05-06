@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A.M Detalles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --deep: #111111;
+      --card: #181818;
+      --border: #2a2a2a;
+      --rose: #c9906a;
+      --rose-light: #e8b99a;
+      --gold: #d4af7a;
+      --white: #f5f0eb;
+      --muted: #888;
+    }
+
+```
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ─── CURSOR ─── */
+* { cursor: none; }
+#cursor {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  width: 10px; height: 10px;
+  background: var(--rose);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.15s ease, opacity 0.2s;
+  mix-blend-mode: normal;
+}
+#cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 9998;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,144,106,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(.2,.8,.2,1), opacity 0.3s;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 3rem;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--rose); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--rose-light); }
+.nav-cta {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--rose);
+  border: none;
+  padding: 0.55rem 1.4rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--rose-light); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 60%, rgba(201,144,106,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 20%, rgba(212,175,122,0.06) 0%, transparent 60%);
+}
+.hero-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 1.6rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s ease forwards;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s ease forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--rose-light);
+}
+.hero-sub {
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.7;
+  margin-bottom: 2.8rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s ease forwards;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s ease forwards;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--rose);
+  color: var(--black);
+  padding: 0.85rem 2.2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--rose-light); transform: translateY(-2px); }
+.btn-outline {
+  display: inline-block;
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 0.85rem 2.2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: border-color 0.3s, color 0.3s, transform 0.2s;
+}
+.btn-outline:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0; animation: fadeUp 1s 1.2s ease forwards;
+}
+.hero-scroll span {
+  font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted);
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--rose), transparent);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+
+/* ─── ABOUT ─── */
+#about {
+  padding: 7rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-img-wrap {
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.about-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%) contrast(1.05);
+  transition: transform 0.6s ease;
+}
+.about-img-wrap:hover img { transform: scale(1.04); }
+.about-badge {
+  position: absolute;
+  bottom: -1.5rem; right: -1.5rem;
+  background: var(--rose);
+  color: var(--black);
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 600;
+  line-height: 1;
+}
+.about-badge small { font-size: 0.55rem; letter-spacing: 0.15em; font-family: 'DM Sans'; font-weight: 400; text-transform: uppercase; }
+.about-label {
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 1rem;
+}
+.about-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+.about-title em { font-style: italic; color: var(--rose-light); }
+.about-text {
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+.about-stats {
+  display: flex; gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  color: var(--rose-light);
+  font-weight: 300;
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ─── PRODUCTS ─── */
+#products {
+  padding: 7rem 2rem;
+  background: var(--deep);
+}
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+.section-label {
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.2;
+}
+.section-title em { font-style: italic; color: var(--rose-light); }
+.section-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-top: 0.8rem;
+}
+
+.products-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s;
+  position: relative;
+}
+.product-card:hover { transform: translateY(-6px); border-color: var(--rose); }
+.product-img {
+  width: 100%; aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(15%);
+  transition: filter 0.4s, transform 0.4s;
+}
+.product-card:hover .product-img { filter: grayscale(0%); transform: scale(1.04); }
+.product-img-wrap { overflow: hidden; }
+.product-body { padding: 1.4rem 1.5rem; }
+.product-cat {
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 0.4rem;
+}
+.product-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 400;
+  margin-bottom: 0.4rem;
+}
+.product-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.product-tag {
+  position: absolute; top: 1rem; right: 1rem;
+  background: var(--rose);
+  color: var(--black);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+}
+
+/* ─── GALLERY ─── */
+#gallery {
+  padding: 7rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 1rem;
+}
+.gallery-item {
+  overflow: hidden; border-radius: 4px; position: relative;
+  border: 1px solid var(--border);
+}
+.gallery-item:nth-child(1) { grid-column: span 2; aspect-ratio: 16/9; }
+.gallery-item:nth-child(4) { grid-column: span 2; aspect-ratio: 16/9; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s;
+  filter: grayscale(25%);
+}
+.gallery-item:hover img { transform: scale(1.07); filter: grayscale(0%); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+  display: flex; align-items: flex-end;
+  padding: 1.2rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span {
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ─── SERVICES ─── */
+#services {
+  padding: 7rem 2rem;
+  background: var(--deep);
+}
+.services-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.35s, background 0.35s;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--rose), var(--gold));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { border-color: rgba(201,144,106,0.3); background: rgba(201,144,106,0.04); }
+.service-icon {
+  font-size: 1.8rem; margin-bottom: 1.2rem;
+}
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+.service-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+/* ─── MARQUEE ─── */
+.marquee-section {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex; gap: 4rem;
+  animation: marqueeScroll 18s linear infinite;
+  white-space: nowrap;
+}
+.marquee-item {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.marquee-item span { color: var(--rose); margin-right: 4rem; }
+
+/* ─── CONTACT ─── */
+#contact {
+  padding: 7rem 2rem 5rem;
+  text-align: center;
+}
+.contact-inner { max-width: 600px; margin: 0 auto; }
+.contact-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+.contact-title em { font-style: italic; color: var(--rose-light); }
+.contact-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 3rem; }
+.contact-btns {
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  margin-bottom: 3rem;
+}
+.btn-whatsapp {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: #25d366;
+  color: #fff;
+  padding: 0.9rem 2rem;
+  border-radius: 2px;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); }
+.btn-ig {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: #fff;
+  padding: 0.9rem 2rem;
+  border-radius: 2px;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.3s, transform 0.2s;
+}
+.btn-ig:hover { opacity: 0.85; transform: translateY(-2px); }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.footer-logo span { color: var(--rose); }
+.footer-copy { font-size: 0.72rem; color: #555; letter-spacing: 0.08em; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 768px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  #about { grid-template-columns: 1fr; gap: 3rem; }
+  .about-badge { width: 80px; height: 80px; font-size: 1.4rem; bottom: -1rem; right: -0.5rem; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 2; }
+  footer { flex-direction: column; text-align: center; }
+  #cursor, #cursor-ring { display: none; }
+  * { cursor: auto; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#hero" class="nav-logo">A<span>.</span>M <span style="font-weight:300;letter-spacing:0.05em;">Detalles</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#products">Productos</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#gallery">Galería</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contactar</a>
+</nav>
+
+<!-- HERO -->
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-tag">✦ Tendencias a tu alcance ✦</p>
+  <h1 class="hero-title">A.M <em>Detalles</em></h1>
+  <p class="hero-sub">Conseguimos cualquier producto de moda, belleza y estilo — a la mitad de precio, con calidad garantizada.</p>
+  <div class="hero-btns">
+    <a href="#products" class="btn-primary">Ver Productos</a>
+    <a href="#contact" class="btn-outline">Escribenos</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Moda <span>✦</span></span>
+    <span class="marquee-item">Belleza <span>✦</span></span>
+    <span class="marquee-item">Accesorios <span>✦</span></span>
+    <span class="marquee-item">50% Descuento <span>✦</span></span>
+    <span class="marquee-item">Envíos disponibles <span>✦</span></span>
+    <span class="marquee-item">Moda <span>✦</span></span>
+    <span class="marquee-item">Belleza <span>✦</span></span>
+    <span class="marquee-item">Accesorios <span>✦</span></span>
+    <span class="marquee-item">50% Descuento <span>✦</span></span>
+    <span class="marquee-item">Envíos disponibles <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt="A.M Detalles lifestyle"/>
+    </div>
+    <div class="about-badge">
+      50%<small>OFF</small>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:0.15s">
+    <p class="about-label">✦ Nuestra historia</p>
+    <h2 class="about-title">Más que una tienda,<br/><em>una experiencia</em></h2>
+    <p class="about-text">
+      En A.M Detalles creemos que la moda y la belleza deben estar al alcance de todos. Somos una cuenta especializada en conseguir los mejores productos — de moda, cosméticos, accesorios y más — sin que tengas que gastar de más.<br/><br/>
+      Nuestro lema es simple: <strong style="color:var(--white)">podemos conseguir cualquier producto a mitad de precio.</strong> Calidad real, precio justo, atención personalizada.
+    </p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">44</div>
+        <div class="stat-label">Seguidores</div>
+      </div>
+      <div>
+        <div class="stat-num">50%</div>
+        <div class="stat-label">Ahorro promedio</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Productos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+  <div class="section-header reveal">
+    <p class="section-label">✦ Catálogo</p>
+    <h2 class="section-title">Lo que <em>tenemos</em> para ti</h2>
+    <p class="section-sub">Explorá nuestra selección de productos cuidadosamente elegidos para vos.</p>
+  </div>
+  <div class="products-grid">
+
+```
+<div class="product-card reveal">
+  <span class="product-tag">Disponible</span>
+  <div class="product-img-wrap">
+    <img class="product-img" src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=500&q=80" alt="Gorras"/>
+  </div>
+  <div class="product-body">
+    <p class="product-cat">Moda</p>
+    <h3 class="product-name">Gorras Premium</h3>
+    <p class="product-desc">Gorras de diseño exclusivo tipo "Rich For Ever" y más colecciones limitadas al mejor precio.</p>
+  </div>
+</div>
+
+<div class="product-card reveal" style="transition-delay:0.1s">
+  <span class="product-tag">Top Ventas</span>
+  <div class="product-img-wrap">
+    <img class="product-img" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80" alt="Maquillaje"/>
+  </div>
+  <div class="product-body">
+    <p class="product-cat">Belleza</p>
+    <h3 class="product-name">Maquillaje NYX & elf</h3>
+    <p class="product-desc">Paletas, labiales, delineadores y más. Las mejores marcas como NYX, elf, Maybelline a mitad de precio.</p>
+  </div>
+</div>
+
+<div class="product-card reveal" style="transition-delay:0.2s">
+  <div class="product-img-wrap">
+    <img class="product-img" src="https://images.unsplash.com/photo-1617897903246-719242758050?w=500&q=80" alt="Skincare"/>
+  </div>
+  <div class="product-body">
+    <p class="product-cat">Cuidado</p>
+    <h3 class="product-name">Skincare & Cuidado</h3>
+    <p class="product-desc">Rutinas completas de cuidado facial y corporal con productos de marcas reconocidas.</p>
+  </div>
+</div>
+
+<div class="product-card reveal" style="transition-delay:0.3s">
+  <div class="product-img-wrap">
+    <img class="product-img" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80" alt="Accesorios"/>
+  </div>
+  <div class="product-body">
+    <p class="product-cat">Accesorios</p>
+    <h3 class="product-name">Bolsos & Accesorios</h3>
+    <p class="product-desc">Carteras, bolsos y accesorios de moda para completar cualquier look al mejor valor.</p>
+  </div>
+</div>
+
+<div class="product-card reveal" style="transition-delay:0.4s">
+  <div class="product-img-wrap">
+    <img class="product-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Ropa"/>
+  </div>
+  <div class="product-body">
+    <p class="product-cat">Indumentaria</p>
+    <h3 class="product-name">Ropa & Calzado</h3>
+    <p class="product-desc">Las últimas tendencias en ropa y zapatillas para hombre y mujer con descuentos exclusivos.</p>
+  </div>
+</div>
+
+<div class="product-card reveal" style="transition-delay:0.5s">
+  <span class="product-tag">Pedido especial</span>
+  <div class="product-img-wrap">
+    <img class="product-img" src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=500&q=80" alt="Custom"/>
+  </div>
+  <div class="product-body">
+    <p class="product-cat">A pedido</p>
+    <h3 class="product-name">¿No lo ves acá?</h3>
+    <p class="product-desc">¿Buscás algo específico? Consultanos — si existe, lo conseguimos a mitad de precio.</p>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+  <div class="section-header reveal">
+    <p class="section-label">✦ Galería</p>
+    <h2 class="section-title">Nuestro <em>feed</em></h2>
+    <p class="section-sub">Una mirada a los productos y el estilo que nos define.</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80" alt="Fashion"/>
+      <div class="gallery-overlay"><span>Moda</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80" alt="Makeup"/>
+      <div class="gallery-overlay"><span>Belleza</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Shoes"/>
+      <div class="gallery-overlay"><span>Calzado</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=800&q=80" alt="Skincare"/>
+      <div class="gallery-overlay"><span>Skincare</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=500&q=80" alt="Caps"/>
+      <div class="gallery-overlay"><span>Gorras</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+  <div class="section-header reveal">
+    <p class="section-label">✦ Servicios</p>
+    <h2 class="section-title">¿Cómo <em>trabajamos</em>?</h2>
+    <p class="section-sub">Un proceso simple, confiable y pensado para vos.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🔍</div>
+      <h3 class="service-name">Buscamos por vos</h3>
+      <p class="service-desc">Decinos qué producto querés y nosotros lo buscamos al mejor precio disponible en el mercado.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-icon">💸</div>
+      <h3 class="service-name">Mitad de precio</h3>
+      <p class="service-desc">Conseguimos productos originales de calidad a precios que no vas a encontrar en ningún otro lado.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-icon">🛍️</div>
+      <h3 class="service-name">Productos mixtos</h3>
+      <p class="service-desc">Moda, belleza, accesorios, tecnología y más — todo en un solo lugar con atención personalizada.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.3s">
+      <div class="service-icon">📦</div>
+      <h3 class="service-name">Entrega garantizada</h3>
+      <p class="service-desc">Coordinamos la entrega de forma segura, con seguimiento y comunicación directa en todo momento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label reveal" style="text-align:center;margin-bottom:0.8rem">✦ Contacto</p>
+    <h2 class="contact-title reveal">¿Listo para <em>ahorrar</em>?</h2>
+    <p class="contact-sub reveal">Escribinos por WhatsApp o Instagram y contanos qué producto estás buscando. Te respondemos rápido.</p>
+    <div class="contact-btns reveal">
+      <a href="https://wa.me/1234567890" target="_blank" class="btn-whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://instagram.com/a.m_detalles" target="_blank" class="btn-ig">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a href="mailto:amdetalles@gmail.com" class="btn-outline" style="padding:0.9rem 2rem;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;">
+        ✉ Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-logo">A<span>.</span>M Detalles</div>
+  <div class="footer-copy">© 2025 A.M Detalles — Todos los derechos reservados.</div>
+  <div style="display:flex;gap:1.5rem">
+    <a href="https://instagram.com/a.m_detalles" target="_blank" style="color:var(--muted);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:color .3s" onmouseover="this.style.color='var(--rose)'" onmouseout="this.style.color='var(--muted)'">Instagram</a>
+    <a href="https://wa.me/1234567890" target="_blank" style="color:var(--muted);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:color .3s" onmouseover="this.style.color='var(--rose)'" onmouseout="this.style.color='var(--muted)'">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    rx += (mx - rx) * 0.1;
+    ry += (my - ry) * 0.1;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform += ' scale(1.8)';
+      ring.style.transform += ' scale(1.5)';
+      ring.style.borderColor = 'rgba(201,144,106,0.9)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.borderColor = 'rgba(201,144,106,0.5)';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 60 ? '0.9rem 3rem' : '1.4rem 3rem';
+  });
+</script>
+
+</body>
+</html>
